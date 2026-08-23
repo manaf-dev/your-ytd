@@ -9,6 +9,9 @@ description = "Minimal interactive CLI YouTube downloader built on yt-dlp"
 requires-python = ">=3.9"
 dependencies = ["yt-dlp>=2024.1.0"]
 
+[project.optional-dependencies]
+web = ["reflex>=0.6.0"]
+
 [project.scripts]
 ytdl = "ytdl.cli:main"
 

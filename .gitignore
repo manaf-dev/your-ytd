@@ -5,3 +5,6 @@ __pycache__/
 build/
 dist/
 .opencode/
+webui/.web/
+webui/.states/
+webui/*.db

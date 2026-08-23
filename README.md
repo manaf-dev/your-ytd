@@ -1,9 +1,10 @@
 # yt-downloader
 
-A personal, interactive CLI YouTube downloader built on [yt-dlp](https://github.com/yt-dlp/yt-dlp).
-Give it a link, pick your quality, choose where files go. Playlists can be
-downloaded whole or picked apart item by item. v2 will add a UI; for now this
-is the core engine.
+A personal YouTube downloader built on [yt-dlp](https://github.com/yt-dlp/yt-dlp),
+with two frontends over one core:
+
+- **CLI** (`ytdl`) — interactive prompts or fully scripted flags
+- **Web UI** (`webui/`, Reflex) — paste a link, tick playlist items, watch live progress
 
 ## Features
 
@@ -13,7 +14,7 @@ is the core engine.
   - Best available, per-resolution (up to 4K), or audio-only
 - Playlist selection: download all, or pick items by number/range (`1,3,5-8`)
 - Destination directory with `~/Downloads` fallback, created if missing
-- Live one-line progress (percent, speed, ETA) and final saved path
+- Live progress (terminal one-liner / web progress bars) and final saved path
 - One failed video never aborts the rest of a playlist
 
 ## Requirements
@@ -151,15 +152,47 @@ resolution caps adapt automatically to whatever each video offers.
 4. **Download** — each video downloads independently (progress line, then the
    saved path); one failure never aborts the rest.
 
+## Web UI (v2)
+
+Same engine as the CLI, in the browser: thumbnail preview for videos,
+scrollable playlist checklist with an "All" switch, quality dropdown with
+sizes, live progress bars per download, and a downloads panel with
+queued/merging/done/failed states. The destination picker is a server-side
+folder browser (navigate, jump to Home/Downloads, create subfolders on
+demand) and the last chosen folder is remembered across restarts.
+
+Setup (once, inside the venv):
+
+```bash
+pip install -e ".[web]"     # installs Reflex alongside yt-dlp
+```
+
+Run:
+
+```bash
+cd webui
+reflex run
+```
+
+First run compiles the frontend (downloads bun + npm packages — needs a
+minute or two). Then open http://localhost:3000. The backend API listens on
+http://localhost:8080 (set via `backend_port` in `webui/rxconfig.py`).
+Downloads run on the machine where the server runs, into the destination
+you type in step 2.
+
 ## Project layout
 
 ```
-pyproject.toml       # packaging + ytdl entry point
-ytdl/
+pyproject.toml       # packaging; [web] extra pulls in Reflex
+ytdl/                # shared core + CLI
   cli.py             # argument parsing and main flow (one helper per step)
   downloader.py      # yt-dlp wrapper: probe, quality menus, download
   ui.py              # terminal prompts: URL, destination, selection, quality
   __main__.py        # python -m ytdl support
+webui/               # Reflex app (v2 frontend)
+  rxconfig.py        # theme + plugins
+  webui/state.py     # UI state + thread-pool worker feeding progress
+  webui/webui.py     # page layout and components
 ```
 
 ## Troubleshooting

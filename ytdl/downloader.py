@@ -208,12 +208,16 @@ def build_generic_options(ff_ok):
     return options
 
 
-def download(url, dest, spec):
+def download(url, dest, spec, progress_cb=None, console=True):
     """Download a single video into `dest` using the given format spec.
 
-    Renders a live one-line progress readout (percent / speed / ETA).
     Filenames follow "<title>.<ext>" and existing completed files are never
     re-downloaded.
+
+    progress_cb: optional callable invoked with raw yt-dlp progress dicts
+        (used by the web UI); exceptions raised by it are swallowed.
+    console: when False, suppress the terminal one-line progress rendering
+        (the web UI passes callbacks instead).
 
     Returns the absolute path of the final file (after any merging), or
     None if yt-dlp did not report one.
@@ -225,6 +229,13 @@ def download(url, dest, spec):
 
     def hook(d):
         # Progress callback: redraw a single terminal line while downloading.
+        if progress_cb is not None:
+            try:
+                progress_cb(d)
+            except Exception:
+                pass  # A broken callback must never kill a download.
+        if not console:
+            return
         status = d.get("status")
         if status == "downloading":
             total = d.get("total_bytes") or d.get("total_bytes_estimate")

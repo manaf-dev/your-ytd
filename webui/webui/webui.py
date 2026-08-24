@@ -15,8 +15,8 @@ def header() -> rx.Component:
     return rx.hstack(
         rx.icon("play", size=30, color="red"),
         rx.vstack(
-            rx.heading("YouTube Downloader", size="6"),
-            rx.text("local downloads · powered by yt-dlp", size="1", color_scheme="gray"),
+            rx.heading("your-ytd", size="6"),
+            rx.text("youtube downloader · powered by yt-dlp", size="1", color_scheme="gray"),
             spacing="0",
             align_items="start",
         ),
@@ -522,6 +522,6 @@ app = rx.App()
 app.add_page(
     index,
     route="/",
-    title="YouTube Downloader",
+    title="your-ytd — YouTube Downloader",
     on_load=Dl.apply_saved_dest,
 )

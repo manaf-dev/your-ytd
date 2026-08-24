@@ -29,7 +29,7 @@ _ORDER: list[int] = []
 _IDS = itertools.count(1)
 
 # Remembers the last chosen destination across restarts.
-SETTINGS_FILE = pathlib.Path.home() / ".config" / "yt-downloader" / "settings.json"
+SETTINGS_FILE = pathlib.Path.home() / ".config" / "your-ytd" / "settings.json"
 
 
 def _load_last_dest() -> str:

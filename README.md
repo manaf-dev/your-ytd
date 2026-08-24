@@ -1,6 +1,6 @@
-# yt-downloader
+# your-ytd
 
-A personal YouTube downloader built on [yt-dlp](https://github.com/yt-dlp/yt-dlp),
+A YouTube downloader built on [yt-dlp](https://github.com/yt-dlp/yt-dlp),
 with two frontends over one core:
 
 - **CLI** (`ytdl`) — interactive prompts or fully scripted flags
@@ -17,28 +17,33 @@ with two frontends over one core:
 - Live progress (terminal one-liner / web progress bars) and final saved path
 - One failed video never aborts the rest of a playlist
 
-## Requirements
-
-- Python 3.9+
-- ffmpeg — required to merge video+audio streams. Modern YouTube serves most
-  videos as separate streams, so without it you are effectively limited to
-  audio-only downloads.
-
-## Setup
+## Install
 
 ```bash
-cd ~/Documents/yt-downloader
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+pipx install your-ytd        # recommended — isolated CLI install
+# or: pip install your-ytd   # into whatever environment you prefer
 ```
 
-If you don't have ffmpeg:
+Requires Python 3.9+ and [pipx](https://pipx.pypa.io/) (or pip).
+
+ffmpeg is required to merge video+audio streams. Modern YouTube serves most
+videos as separate streams, so without it you are effectively limited to
+audio-only downloads:
 
 ```bash
 sudo apt install ffmpeg
 # or, without root, a static build:
 #   https://johnvansickle.com/ffmpeg/ -> extract into ~/.local/bin
+```
+
+## Development setup
+
+```bash
+git clone https://github.com/manaf-dev/your-ytd
+cd your-ytd
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
 ```
 
 ## Usage
@@ -198,9 +203,9 @@ webui/               # Reflex app (v2 frontend)
 ## Troubleshooting
 
 - **Downloads suddenly fail / "Unable to extract ..."** — YouTube changes
-  constantly and yt-dlp is updated to keep up. Update it inside the venv:
+  constantly and yt-dlp is updated to keep up. Update the package:
   ```bash
-  pip install -U yt-dlp
+  pipx upgrade your-ytd        # or: pip install -U your-ytd
   ```
 - **Only audio offered / merge errors** — ffmpeg is missing or not on PATH.
   Check with `ffmpeg -version`.

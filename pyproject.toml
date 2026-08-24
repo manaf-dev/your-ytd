@@ -3,11 +3,31 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "yt-downloader"
+name = "your-ytd"
 version = "1.0.0"
 description = "Minimal interactive CLI YouTube downloader built on yt-dlp"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Manaf", email = "manaf18.m@gmail.com" }]
+keywords = ["youtube", "downloader", "yt-dlp", "cli", "video", "audio"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet",
+    "Topic :: Multimedia :: Video",
+]
 requires-python = ">=3.9"
 dependencies = ["yt-dlp>=2024.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/manaf-dev/your-ytd"
+Repository = "https://github.com/manaf-dev/your-ytd"
+Issues = "https://github.com/manaf-dev/your-ytd/issues"
 
 [project.optional-dependencies]
 web = ["reflex>=0.6.0"]

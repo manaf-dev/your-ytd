@@ -31,8 +31,10 @@ videos as separate streams, so without it you are effectively limited to
 audio-only downloads:
 
 ```bash
-sudo apt install ffmpeg
-# or, without root, a static build:
+sudo apt install ffmpeg          # Debian/Ubuntu
+brew install ffmpeg              # macOS
+winget install Gyan.FFmpeg       # Windows (open a new terminal afterwards)
+# or, without root on Linux, a static build:
 #   https://johnvansickle.com/ffmpeg/ -> extract into ~/.local/bin
 ```
 
@@ -42,8 +44,9 @@ sudo apt install ffmpeg
 git clone https://github.com/manaf-dev/your-ytd
 cd your-ytd
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e .                 # CLI only
+pip install -e ".[web]"          # CLI + web UI (needs Python 3.10+)
 ```
 
 ## Usage
@@ -166,11 +169,18 @@ queued/merging/done/failed states. The destination picker is a server-side
 folder browser (navigate, jump to Home/Downloads, create subfolders on
 demand) and the last chosen folder is remembered across restarts.
 
-Setup (once, inside the venv):
+Requires Python 3.10+ and ffmpeg (see [Install](#install)).
+
+Setup (once, from the repo root, inside the venv):
 
 ```bash
-pip install -e ".[web]"     # installs Reflex alongside yt-dlp
+pip install -e ".[web]"     # yt-dlp + Reflex 0.9.x + pydantic, and the shared ytdl core
 ```
+
+The web extra pins Reflex to `>=0.9.8,<0.10`; Reflex 0.10 no longer installs
+pydantic, which the app imports directly. `webui/requirements.txt` carries the
+same pins if you prefer `pip install -r webui/requirements.txt` (run
+`pip install -e .` as well so `ytdl` is importable).
 
 Run:
 
@@ -207,8 +217,16 @@ webui/               # Reflex app (v2 frontend)
   ```bash
   pipx upgrade your-ytd        # or: pip install -U your-ytd
   ```
-- **Only audio offered / merge errors** — ffmpeg is missing or not on PATH.
-  Check with `ffmpeg -version`.
+- **Only audio offered / merge errors / "ffmpeg not found"** — ffmpeg is
+  missing or not on PATH. Check with `ffmpeg -version`. If you just installed
+  it (e.g. with winget on Windows) and it is still not found, your terminal
+  has a stale PATH: fully quit and reopen the terminal (or the editor/app
+  hosting it), not just a new tab.
+- **`ModuleNotFoundError: No module named 'pydantic'` on `reflex run`** — you
+  have an unsupported Reflex (0.10+) in the venv. Reinstall the web extra:
+  `pip install -e ".[web]"` (or `pip install -r webui/requirements.txt`).
+- **`ModuleNotFoundError: No module named 'ytdl'` on `reflex run`** — run
+  `pip install -e .` from the repo root inside the same venv.
 - **Age/region restricted videos fail to probe** — not supported in v1;
   yt-dlp supports cookies if you ever need it (`--cookies` equivalent).
 

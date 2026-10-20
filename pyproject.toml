@@ -30,7 +30,10 @@ Repository = "https://github.com/manaf-dev/your-ytd"
 Issues = "https://github.com/manaf-dev/your-ytd/issues"
 
 [project.optional-dependencies]
-web = ["reflex>=0.6.0"]
+web = [
+    "reflex>=0.9.8,<0.10",
+    "pydantic>=2.12,<3",
+]
 
 [project.scripts]
 ytdl = "ytdl.cli:main"

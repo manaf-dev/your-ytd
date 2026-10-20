@@ -15,6 +15,15 @@ from . import downloader, ui
 DEFAULT_DEST = str(Path.home() / "Downloads")
 
 
+def ffmpeg_install_hint():
+    """Return the ffmpeg install command that fits the current OS."""
+    if sys.platform == "win32":
+        return "winget install Gyan.FFmpeg   (then open a new terminal)"
+    if sys.platform == "darwin":
+        return "brew install ffmpeg"
+    return "sudo apt install ffmpeg"
+
+
 def build_parser():
     """Build the argparse CLI definition."""
     parser = argparse.ArgumentParser(
@@ -205,7 +214,7 @@ def main(argv=None):
             "\nNo downloadable video formats without ffmpeg.\n"
             "YouTube now serves video and audio as separate streams for most\n"
             "videos, so ffmpeg is required to merge them. Install it with:\n"
-            "  sudo apt install ffmpeg"
+            f"  {ffmpeg_install_hint()}"
         )
 
     choice = pick_quality(options, args.quality)
